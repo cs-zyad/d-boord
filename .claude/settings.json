@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c ' *)",
+      "Read(//c/Users/ZYAD_/AppData/Local/Temp/claude/c--Users-ZYAD--d-boord/788486bc-36a1-44ce-8139-98fa5507e0a8/scratchpad/**)",
+      "Bash(python screenshot_filter.py)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill //F //PID 17836)",
+      "Bash(curl -s -X POST http://127.0.0.1:5000/api/chat -H \"Content-Type: application/json\" -d '{\"message\":\"What is the budget utilization for Sales?\"}')",
+      "PowerShell(Start-Process \"http://127.0.0.1:5000\")"
+    ]
+  }
+}

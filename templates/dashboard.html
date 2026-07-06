@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise Projects &amp; Workforce Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}?v={{ asset_version('dashboard.css') }}">
+</head>
+<body>
+
+<div class="stage">
+
+  <header class="top">
+    <div>
+      <p class="eyebrow">PMO &amp; Workforce Analytics</p>
+      <h1>Enterprise Projects &amp; Workforce Dashboard</h1>
+    </div>
+    <div class="period">Data through <strong id="generated-at"></strong> &middot; amounts in SAR</div>
+  </header>
+
+  <div class="filter-bar">
+    <label for="department-filter">Department</label>
+    <select id="department-filter">
+      <option value="">All Departments</option>
+    </select>
+    <span class="filter-hint" id="filter-hint"></span>
+  </div>
+
+  <section class="kpi-row" id="kpi-row"></section>
+
+  <section class="card">
+    <div class="hero-head">
+      <div class="titles">
+        <h2>Weekly Project Health</h2>
+        <p class="card-sub" id="health-sub">Share of active projects reporting Green / Amber / Red each week</p>
+      </div>
+      <div class="hero-stat" id="health-latest"></div>
+    </div>
+    <div class="hero-chart-wrap">
+      <svg id="health-chart" viewBox="0 0 1000 260" role="img" aria-label="Weekly project health, stacked percentage bars"></svg>
+    </div>
+    <div class="legend-row">
+      <span class="legend-item"><span class="legend-swatch" style="background:var(--health-good)"></span>Green &mdash; on track</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:var(--health-warning)"></span>Amber &mdash; needs attention</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:var(--health-critical)"></span>Red &mdash; at risk</span>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Budget Utilization by Department</h2>
+      <p class="card-sub">Committed budget (mark) vs. actual spend (fill) &middot; SAR</p>
+      <div class="bullet-legend">
+        <span class="k"><span class="swatch"></span>Actual spend</span>
+        <span class="k"><span class="tick"></span>Approved budget</span>
+      </div>
+      <div class="hbar-list" id="budget-bars"></div>
+      <p class="card-sub" id="budget-note" style="margin:12px 0 0;"></p>
+    </div>
+
+    <div class="card">
+      <h2>Project Pipeline by Status</h2>
+      <p class="card-sub" id="project-status-sub"></p>
+      <div class="hbar-list" id="project-status-bars"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Task Board Snapshot</h2>
+      <p class="card-sub" id="task-status-sub"></p>
+      <div class="hbar-list" id="task-status-bars"></div>
+    </div>
+
+    <div class="card">
+      <h2>Headcount by Department</h2>
+      <p class="card-sub" id="headcount-sub"></p>
+      <div class="hbar-list" id="headcount-bars"></div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Workforce Composition</h2>
+    <p class="card-sub" id="composition-sub"></p>
+    <div class="comp-strip" id="comp-strip"></div>
+    <div class="comp-legend" id="comp-legend"></div>
+  </section>
+
+  <section class="card">
+    <h2>Projects Needing Attention</h2>
+    <p class="card-sub" id="attention-sub"></p>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Department</th>
+            <th>Risk</th>
+            <th>Progress</th>
+            <th class="num">Budget</th>
+            <th class="num">Spend</th>
+            <th class="num">Utilization</th>
+          </tr>
+        </thead>
+        <tbody id="attention-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="note" id="footer-note"></footer>
+
+</div>
+
+<button id="chat-toggle" class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Ask the data — drag to move, click to open">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M4 5h16v11H8l-4 4V5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<div id="chat-panel" class="chat-panel" hidden>
+  <div class="chat-head">
+    <div>
+      <p class="chat-title">Dashboard Assistant</p>
+      <p class="chat-subtitle">Answers from sample_data.xlsx via Gemini</p>
+    </div>
+    <button id="chat-close" class="chat-close" type="button" aria-label="Close assistant">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <div id="chat-messages" class="chat-messages"></div>
+  <form id="chat-form" class="chat-form">
+    <input id="chat-input" type="text" placeholder="e.g. Which projects are over budget?" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script id="dashboard-data" type="application/json">{{ data | tojson }}</script>
+<script src="{{ url_for('static', filename='dashboard.js') }}?v={{ asset_version('dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='chat.js') }}?v={{ asset_version('chat.js') }}"></script>
+</body>
+</html>

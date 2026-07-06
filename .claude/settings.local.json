@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell([Environment]::GetFolderPath\\(\"Desktop\"\\))",
+      "Bash(pip install *)",
+      "PowerShell(chcp 65001)",
+      "PowerShell(python \"C:\\\\Users\\\\ZYAD_\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-ZYAD--d-boord\\\\788486bc-36a1-44ce-8139-98fa5507e0a8\\\\scratchpad\\\\inspect_dashboard_sheet.py\")",
+      "PowerShell(python \"C:\\\\Users\\\\ZYAD_\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-ZYAD--d-boord\\\\788486bc-36a1-44ce-8139-98fa5507e0a8\\\\scratchpad\\\\attention.py\")",
+      "PowerShell(python \"C:\\\\Users\\\\ZYAD_\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-ZYAD--d-boord\\\\788486bc-36a1-44ce-8139-98fa5507e0a8\\\\scratchpad\\\\build_geometry.py\")",
+      "PowerShell(python \"C:\\\\Users\\\\ZYAD_\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-ZYAD--d-boord\\\\788486bc-36a1-44ce-8139-98fa5507e0a8\\\\scratchpad\\\\build_paths.py\")",
+      "PowerShell(python \"C:\\\\Users\\\\ZYAD_\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-ZYAD--d-boord\\\\788486bc-36a1-44ce-8139-98fa5507e0a8\\\\scratchpad\\\\build_bars.py\")",
+      "Bash(taskkill //F //PID 20744)",
+      "Bash(taskkill //F //PID 12040)",
+      "Bash(python -c ' *)"
+    ]
+  }
+}
